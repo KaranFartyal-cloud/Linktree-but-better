@@ -1,37 +1,85 @@
-import { useState } from "react";
 import "./App.css";
+
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Admin from "./pages/Admin";
 import EditProfile from "./pages/EditProfile";
 import DesignPage from "./pages/DesignPage";
+import Register from "./pages/Register";
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+
+import ProtectedRoute from "./components/ProtectedRoute";
+import AuthInitializer from "./components/authInitializer";
 
 function App() {
   const browserRouter = createBrowserRouter([
     {
       path: "/",
       element: <Home />,
-      errorElement: <NotFound />, // Handles 404s or app crashes
+      errorElement: <NotFound />,
     },
+
+    // =========================
+    // PUBLIC ROUTES
+    // =========================
+
     {
+      path: "/register",
+      element: <Register />,
+      errorElement: <NotFound />,
+    },
+
+    {
+      path: "/login",
+      element: <Login />,
+      errorElement: <NotFound />,
+    },
+
+    {
+      path: "/signup",
+      element: <Signup />,
+      errorElement: <NotFound />,
+    },
+
+    // =========================
+    // PROTECTED ADMIN ROUTES
+    // =========================
+    {
+      element: (
+        <ProtectedRoute>
+          <Admin />
+        </ProtectedRoute>
+      ),
       path: "/admin",
-      element: <Admin />,
       errorElement: <NotFound />,
     },
     {
-      path: "/admin/links",
-      element: <EditProfile />,
+      element: (
+        <ProtectedRoute>
+          <EditProfile />
+        </ProtectedRoute>
+      ),
+      path: "/links",
       errorElement: <NotFound />,
     },
     {
+      element: (
+        <ProtectedRoute>
+          <DesignPage />
+        </ProtectedRoute>
+      ),
       path: "/admin/design",
-      element: <DesignPage />,
       errorElement: <NotFound />,
     },
   ]);
+
   return (
     <>
+      <AuthInitializer />
+
       <RouterProvider router={browserRouter} />
     </>
   );
