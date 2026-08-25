@@ -74,6 +74,15 @@ function App() {
       path: "/admin/design",
       errorElement: <NotFound />,
     },
+    {
+      element: (
+        <ProtectedRoute>
+          <EditProfile />
+        </ProtectedRoute>
+      ),
+      path: "/admin/links",
+      errorElement: <NotFound />,
+    },
   ]);
 
   return (

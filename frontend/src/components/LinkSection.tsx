@@ -21,8 +21,8 @@ const LinkSection = ({ title, url, image, clicks = 0 }: LinkCardProps) => {
           <h3 className=" font-medium leading-none">{title}</h3>
 
           <p className=" text-sm text-neutral-500">
-            {clicks} clicks
-            <span className="mx-2 text-sm">·</span>
+            {/* {clicks} clicks   to do */}
+            {/* <span className="mx-2 text-sm">·</span> */}
             {url}
           </p>
         </div>

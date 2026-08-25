@@ -1,6 +1,10 @@
 import api from "../../lib/axios";
 
-import { setUser, clearUser } from "./authSlice";
+import { setUser, clearUser, setLoading } from "./authSlice";
+
+import { clearLinks } from "../links/linksSlice";
+
+import { clearDesign } from "../design/designSlice";
 
 import type { AppDispatch } from "../../app/store";
 
@@ -10,15 +14,19 @@ import type { AppDispatch } from "../../app/store";
 
 export const getCurrentUser = async (dispatch: AppDispatch) => {
   try {
+    dispatch(setLoading(true));
+
     const response = await api.get("/api/auth/me");
 
     dispatch(setUser(response.data.user));
 
     return response.data.user;
-  } catch (error) {
+  } catch {
     dispatch(clearUser());
 
     return null;
+  } finally {
+    dispatch(setLoading(false));
   }
 };
 
@@ -59,6 +67,8 @@ export const signupUser = async (
 
   dispatch(setUser(response.data.user));
 
+  console.log(response.data.user);
+
   return response.data.user;
 };
 
@@ -67,7 +77,21 @@ export const signupUser = async (
 // =====================================
 
 export const logoutUser = async (dispatch: AppDispatch) => {
-  await api.post("/api/auth/logout");
+  try {
+    // 1. Destroy Passport session
+    await api.post("/api/auth/logout");
 
-  dispatch(clearUser());
+    // 2. Clear authenticated user
+    dispatch(clearUser());
+
+    // 3. Clear user's links
+    dispatch(clearLinks());
+
+    // 4. Clear user's design
+    dispatch(clearDesign());
+  } catch (error) {
+    console.error("Logout failed:", error);
+
+    throw error;
+  }
 };
