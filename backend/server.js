@@ -8,7 +8,7 @@ import passport from "passport";
 import connectDB from "./config/db.js";
 import "./config/passport.js";
 import authRoutes from "./routes/auth.js";
-import userRoutes from "./routes/user.js";
+import designRoutes from "./routes/design.js";
 import linkRoutes from "./routes/link.js";
 
 const app = express();
@@ -76,7 +76,7 @@ app.use(passport.session());
 // ======================================
 
 app.use("/api/auth", authRoutes);
-// app.use("/api/user", userRoutes);
+app.use("/api/user/design", designRoutes);
 app.use("/api/user/links", linkRoutes);
 
 // ======================================
